@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import { getDict, waLink, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const t = getDict(Astro.props.lang);
+---
+<section class="cta-wrap" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta reveal">
+      <div class="one" aria-hidden="true">1</div>
+      <div class="deco stripes cta-stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="copy">
+        <h2 id="cta-title" class="h2">{t.cta.title} <span class="accent">{t.cta.titleAccent}</span></h2>
+        <p>{t.cta.lead}</p>
+        <a class="btn btn--navy" href={waLink(t.hero.waMessage)} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.cta.button}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-wrap { padding-block: var(--section) 0; background: linear-gradient(var(--navy-900) 50%, var(--navy-800) 50%); }
+  .cta {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: var(--orange-500); color: var(--navy-900);
+    border-radius: calc(var(--r-card) * 1.5);
+    padding: clamp(32px, 6vw, 72px);
+    display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 4vw, 56px); align-items: center;
+  }
+  /* رقم 1 ثلاثي الأبعاد بالـ CSS */
+  .one {
+    font-family: var(--font-latin); font-weight: 700; line-height: 0.8;
+    font-size: clamp(8rem, 18vw, 15rem); color: var(--white);
+    text-shadow:
+      1px 1px 0 #e9e9ee, 2px 2px 0 #dcdde3, 3px 3px 0 #cfd1d9, 4px 4px 0 #c3c5ce,
+      5px 5px 0 #b7b9c3, 6px 6px 0 #abaeb9, 7px 7px 0 #a0a3ae, 8px 8px 0 #9598a4,
+      14px 22px 30px rgb(2 34 72 / 0.35);
+    transform: rotate(-6deg);
+    padding-inline: 0.15em;
+  }
+  :global([dir='rtl']) .one { transform: rotate(6deg); }
+  .cta-stripes { inset-inline-end: 0; top: 24px; inline-size: 180px; z-index: -1; opacity: 0.35; }
+  .cta-stripes span { background: var(--navy-900); }
+  .h2 { color: var(--navy-900); }
+  .cta .accent { color: var(--navy-900); }
+  .cta .accent::after { background: var(--white); height: 0.16em; }
+  .copy p { margin-block: var(--s-3) var(--s-6); font-size: 1.1rem; max-width: 46ch; color: #2a1a10; }
+  @media (max-width: 640px) {
+    .cta { grid-template-columns: 1fr; text-align: center; }
+    .one { margin-inline: auto; font-size: 7rem; }
+    .copy p { margin-inline: auto; }
+  }
+</style>

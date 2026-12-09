@@ -1,0 +1,95 @@
+---
+import Icon from './Icon.astro';
+import { getDict, waLink, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+<section id="services" class="section section--light" aria-labelledby="services-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">{t.services.eyebrow}</p>
+      <h2 id="services-title" class="h2">{t.services.title} <span class="accent">{t.services.titleAccent}</span></h2>
+      <p class="lead">{t.services.lead}</p>
+    </header>
+
+    <ul role="list" class="grid">
+      {t.services.items.map((s, i) => (
+        <li class="reveal" style={`transition-delay:${(i % 4) * 60}ms`}>
+          <article id={`service-${s.id}`} class:list={['card', { 'card--audio': s.id === 'audio' }]}>
+            <div class="card-top">
+              <span class="icon-dot"><Icon name={s.icon} /></span>
+              <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <h3>{s.title}</h3>
+            <p class="text">{s.text}</p>
+            {s.id === 'audio' && (
+              <div class="wave" aria-hidden="true">
+                {Array.from({ length: 22 }).map((_, k) => <span style={`--i:${k}`}></span>)}
+              </div>
+            )}
+            <ul class="ticks">
+              {s.includes.map((x) => <li>{x}</li>)}
+            </ul>
+            <a class="order" href={waLink(`${t.services.waPrefix} ${s.title}`)} target="_blank" rel="noopener">
+              <Icon name="whatsapp" size={18} />
+              {t.services.order}<span class="sr-only">: {s.title}</span>
+            </a>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); }
+  .grid > li { display: flex; }
+  .card {
+    display: flex; flex-direction: column; inline-size: 100%;
+    background: var(--white); border-radius: var(--r-card);
+    padding: var(--s-6) var(--s-5) var(--s-5);
+    border: 1px solid var(--gray-100);
+    box-shadow: 0 1px 2px rgb(2 34 72 / 0.04);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; inset-inline: 0; top: 0; block-size: 4px;
+    background: var(--orange-500); transform: scaleX(0); transform-origin: right;
+    transition: transform 0.4s var(--ease);
+  }
+  :global([dir='ltr']) .card::before { transform-origin: left; }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
+  .card:hover::before { transform: scaleX(1); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; margin-block-end: var(--s-5); }
+  .num { font-family: var(--font-latin); font-weight: 700; font-size: 1.6rem; color: var(--gray-100); line-height: 1; }
+  h3 { font-size: var(--fs-h3); color: var(--ink); }
+  .text { margin-block: var(--s-2) var(--s-4); color: var(--muted-ink); font-size: 1rem; line-height: 1.75; }
+  .ticks { font-size: 0.95rem; color: var(--ink); margin-block-end: var(--s-5); }
+  .order {
+    margin-block-start: auto; align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    font-weight: 700; color: var(--orange-700); text-decoration: none;
+    border-block-end: 2px solid transparent;
+  }
+  .order:hover { border-color: currentColor; }
+
+  /* موجة الصوت (بنفسجي مسموح هنا فقط) */
+  .wave { display: flex; align-items: center; gap: 3px; block-size: 34px; margin-block-end: var(--s-4); }
+  .wave span {
+    flex: 1; block-size: 100%; border-radius: 3px;
+    background: linear-gradient(var(--wave), var(--orange-500));
+    transform-origin: center;
+    transform: scaleY(calc(0.25 + 0.75 * (0.5 + 0.5 * sin(var(--i) * 0.9))));
+    animation: wave 1.4s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.11s);
+  }
+  @keyframes wave { 0% { transform: scaleY(0.2); } 100% { transform: scaleY(1); } }
+
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; gap: var(--s-4); }
+    .card { padding: var(--s-5); }
+  }
+</style>

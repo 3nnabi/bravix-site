@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro';
+import { getDict, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const t = getDict(Astro.props.lang);
+---
+<section class="strip" aria-label={t.strip.label}>
+  <div class="container">
+    <ul role="list" class="strip-list">
+      {t.services.items.map((s) => (
+        <li>
+          <a href={`#service-${s.id}`}>
+            <span class="icon-dot"><Icon name={s.icon} /></span>
+            <span>{s.short}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .strip { background: var(--navy-900); border-block: 1px solid rgb(255 255 255 / 0.06); }
+  .strip-list {
+    display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--s-2);
+    padding-block: var(--s-5);
+  }
+  .strip-list a {
+    display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+    padding: 10px 6px; border-radius: var(--r-card); text-decoration: none;
+    font-size: 0.92rem; line-height: 1.4; color: #dfe3ee;
+    transition: background-color 0.2s, transform 0.25s var(--ease);
+  }
+  .strip-list a:hover { background: rgb(255 255 255 / 0.05); transform: translateY(-3px); }
+  .icon-dot { inline-size: 48px; block-size: 48px; }
+  .icon-dot :global(svg) { inline-size: 22px; block-size: 22px; }
+
+  @media (max-width: 960px) {
+    .container { padding-inline: 0; }
+    .strip-list {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding-inline: var(--gutter); scrollbar-width: none;
+    }
+    .strip-list::-webkit-scrollbar { display: none; }
+    .strip-list li { flex: 0 0 auto; scroll-snap-align: start; }
+    .strip-list a { inline-size: 112px; }
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { getDict, waLink, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const t = getDict(Astro.props.lang);
+---
+<a class="fab" href={waLink(t.hero.waMessage)} target="_blank" rel="noopener" aria-label={t.fab}>
+  <Icon name="whatsapp" size={28} />
+</a>
+
+<style>
+  /* يسار الشاشة في العربية (نهاية السطر)، ويمينها في الإنجليزية */
+  .fab {
+    position: fixed; z-index: 40; bottom: max(20px, env(safe-area-inset-bottom));
+    inset-inline-end: 20px;
+    display: grid; place-items: center; inline-size: 58px; block-size: 58px; border-radius: 50%;
+    background: #25d366; color: #0b3d1f;
+    box-shadow: 0 12px 28px -10px rgb(0 0 0 / 0.55);
+    transition: transform 0.25s var(--ease);
+  }
+  .fab:hover { transform: scale(1.06); }
+</style>

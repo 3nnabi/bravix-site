@@ -1,0 +1,143 @@
+---
+import Icon from './Icon.astro';
+import { getDict, waLink, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const home = lang === 'ar' ? '/' : '/en/';
+const links = [
+  ['#services', t.nav.services],
+  ['#work', t.nav.work],
+  ['#packages', t.nav.packages],
+  ['#why', t.nav.why],
+  ['#tips', t.nav.tips],
+  ['#contact', t.nav.contact],
+];
+---
+<header class="site-header" data-header>
+  <div class="container bar">
+    <a class="brand" href={home} aria-label={t.nav.home}>
+      <img src="/logo-white.webp" alt="Bravix" width="241" height="240" />
+    </a>
+
+    <nav class="nav" aria-label={lang === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'}>
+      <ul role="list" class="nav-list" id="nav-list">
+        {links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+        <li class="nav-mobile-extra">
+          <a class="btn" href={waLink(t.hero.waMessage)} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.nav.cta}</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="lang" href={t.nav.switchHref} hreflang={lang === 'ar' ? 'en' : 'ar'} lang={lang === 'ar' ? 'en' : 'ar'}>
+        <Icon name="globe" size={18} />{t.nav.switchLabel}
+      </a>
+      <a class="btn btn--sm cta" href={waLink(t.hero.waMessage)} target="_blank" rel="noopener">{t.nav.cta}</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list" data-menu-btn>
+        <span class="sr-only" data-open-label>{t.nav.menu}</span>
+        <span class="sr-only" data-close-label hidden>{t.nav.close}</span>
+        <Icon name="menu" class="i-open" />
+        <Icon name="close" class="i-close" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    height: var(--header-h);
+    transition: background-color 0.3s, box-shadow 0.3s, backdrop-filter 0.3s;
+  }
+  .site-header.is-scrolled, .site-header.is-open {
+    background: rgb(30 34 48 / 0.82);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+  .bar { height: 100%; display: flex; align-items: center; gap: var(--s-5); }
+  .brand { display: block; flex: none; }
+  .brand img { block-size: 58px; inline-size: auto; }
+
+  .nav { margin-inline-start: auto; }
+  .nav-list { display: flex; gap: 4px; }
+  .nav-list a {
+    display: block; padding: 8px 12px; border-radius: var(--r-pill);
+    text-decoration: none; color: var(--muted); font-size: 0.98rem;
+    transition: color 0.2s, background-color 0.2s;
+  }
+  .nav-list a:hover { color: var(--white); background: rgb(255 255 255 / 0.06); }
+  .nav-list .btn { color: var(--navy-900); }
+  .nav-mobile-extra { display: none; }
+
+  .actions { display: flex; align-items: center; gap: var(--s-3); }
+  .lang {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px;
+    color: var(--muted); text-decoration: none; font-size: 0.95rem; border-radius: var(--r-pill);
+  }
+  .lang:hover { color: var(--white); }
+  :global(html[lang='ar']) .lang { font-family: var(--font-latin); font-weight: 700; font-size: 0.85rem; }
+
+  .menu-btn {
+    display: none; inline-size: 46px; block-size: 46px; border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.2); background: transparent; cursor: pointer;
+    place-items: center;
+  }
+  .menu-btn :global(.i-close) { display: none; }
+  .is-open .menu-btn :global(.i-open) { display: none; }
+  .is-open .menu-btn :global(.i-close) { display: block; }
+
+  @media (max-width: 1080px) {
+    .nav-list a { padding: 8px 9px; font-size: 0.93rem; }
+  }
+  @media (max-width: 960px) {
+    .menu-btn { display: grid; }
+    .cta { display: none; }
+    .nav { margin-inline-start: auto; }
+    .actions { margin-inline-start: 0; }
+    .nav-list {
+      position: fixed; inset: var(--header-h) 0 auto 0;
+      flex-direction: column; gap: 4px;
+      padding: var(--s-4) var(--gutter) var(--s-6);
+      background: rgb(30 34 48 / 0.97);
+      backdrop-filter: blur(14px);
+      border-block-end: 1px solid rgb(255 255 255 / 0.08);
+      max-height: calc(100dvh - var(--header-h)); overflow-y: auto;
+      transform: translateY(-8px); opacity: 0; visibility: hidden;
+      transition: opacity 0.25s, transform 0.25s var(--ease), visibility 0.25s;
+    }
+    .is-open .nav-list { opacity: 1; visibility: visible; transform: none; }
+    .nav-list a { padding: 14px 8px; font-size: 1.1rem; color: var(--white); border-radius: 10px; }
+    .nav-mobile-extra { display: block; margin-block-start: var(--s-3); }
+    .nav-mobile-extra .btn { inline-size: 100%; padding: 12px; }
+  }
+  @media (max-width: 420px) {
+    .brand img { block-size: 42px; }
+    .lang { padding: 0 6px; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+  if (header && btn) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const openLabel = btn.querySelector('[data-open-label]') as HTMLElement;
+    const closeLabel = btn.querySelector('[data-close-label]') as HTMLElement;
+    const setOpen = (open: boolean) => {
+      header.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      openLabel.hidden = open;
+      closeLabel.hidden = !open;
+    };
+    btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    header.querySelectorAll('.nav-list a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && header.classList.contains('is-open')) { setOpen(false); btn.focus(); }
+    });
+  }
+</script>

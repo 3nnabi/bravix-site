@@ -1,0 +1,154 @@
+---
+import Icon from './Icon.astro';
+import { getDict, waLink, site, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const c = t.contact;
+const direct = [
+  { icon: 'whatsapp', label: c.whatsapp, value: site.phoneDisplay, href: waLink(t.hero.waMessage), ltr: true },
+  { icon: 'mail', label: c.email, value: site.email, href: `mailto:${site.email}`, ltr: true },
+  { icon: 'instagram', label: c.instagram, value: site.instagramHandle, href: site.instagram, ltr: true },
+  { icon: 'facebook', label: c.facebook, value: 'Bravix', href: site.facebook, ltr: true },
+];
+---
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="container layout">
+    <div class="intro reveal">
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h2 id="contact-title" class="h2">{c.title} <span class="accent">{c.titleAccent}</span> {c.titleAfter}</h2>
+      <p class="lead">{c.lead}</p>
+
+      <h3 class="direct-title">{c.direct}</h3>
+      <ul role="list" class="direct">
+        {direct.map((d) => (
+          <li>
+            <a href={d.href} target={d.href.startsWith('http') ? '_blank' : undefined} rel={d.href.startsWith('http') ? 'noopener' : undefined}>
+              <span class="icon-dot"><Icon name={d.icon} size={22} /></span>
+              <span class="d-text">
+                <span class="d-label">{d.label}</span>
+                <span class="d-value" dir="ltr">{d.value}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <form class="form reveal" data-contact-form novalidate
+      data-wa={site.whatsapp}
+      data-intro={c.waIntro} data-l-name={c.waName} data-l-method={c.waMethod} data-l-service={c.waService} data-l-message={c.waMessage}>
+      <div class="field">
+        <label for="f-name">{c.name} <span class="req" aria-hidden="true">*</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required placeholder={c.namePh} aria-describedby="f-name-err" />
+        <p class="err" id="f-name-err" hidden>{c.errorName}</p>
+      </div>
+      <div class="field">
+        <label for="f-method">{c.method}</label>
+        <input id="f-method" name="method" type="text" autocomplete="tel" placeholder={c.methodPh} dir="auto" />
+      </div>
+      <div class="field">
+        <label for="f-service">{c.service}</label>
+        <div class="select">
+          <select id="f-service" name="service">
+            <option value="">{c.servicePh}</option>
+            {t.services.items.map((s) => <option value={s.title}>{s.title}</option>)}
+            {t.packages.items.map((p) => <option value={p.name}>{p.name}</option>)}
+            <option value={c.serviceOther}>{c.serviceOther}</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-message">{c.message} <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="f-message" name="message" rows="5" required placeholder={c.messagePh} aria-describedby="f-message-err"></textarea>
+        <p class="err" id="f-message-err" hidden>{c.errorMessage}</p>
+      </div>
+      <button class="btn submit" type="submit"><Icon name="whatsapp" />{c.submit}</button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
+  .direct-title { font-size: 1.05rem; margin-block: var(--s-7) var(--s-4); color: var(--muted); font-weight: 400; }
+  .direct { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+  .direct a {
+    display: flex; align-items: center; gap: var(--s-3); min-height: 64px;
+    padding: 10px; border-radius: var(--r-card); text-decoration: none;
+    background: var(--navy-700); transition: background-color 0.2s, transform 0.25s var(--ease);
+  }
+  .direct a:hover { background: var(--navy-600); transform: translateY(-2px); }
+  .direct .icon-dot { inline-size: 44px; block-size: 44px; }
+  .d-text { display: grid; min-inline-size: 0; line-height: 1.4; }
+  .d-label { font-size: 0.82rem; color: var(--muted); }
+  .d-value { font-size: 0.92rem; overflow-wrap: anywhere; font-family: system-ui, sans-serif; text-align: start; }
+  :global([dir='rtl']) .d-value { text-align: end; }
+
+  .form {
+    background: var(--gray-50); color: var(--ink);
+    border-radius: calc(var(--r-card) * 1.25); padding: clamp(20px, 4vw, 40px);
+    display: grid; gap: var(--s-5);
+    box-shadow: var(--shadow-lg);
+  }
+  .field { display: grid; gap: 6px; }
+  label { font-weight: 700; font-size: 0.98rem; }
+  .req { color: var(--orange-700); }
+  input, select, textarea {
+    inline-size: 100%; min-height: 50px; padding: 12px 14px;
+    border: 1.5px solid #cdd1db; border-radius: 12px; background: var(--white); color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  textarea { resize: vertical; min-height: 130px; line-height: 1.7; }
+  input::placeholder, textarea::placeholder { color: #7a8094; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: none; border-color: var(--orange-700); box-shadow: 0 0 0 4px rgb(222 131 77 / 0.25);
+  }
+  [aria-invalid='true'] { border-color: #b42318; }
+  .err { color: #b42318; font-size: 0.88rem; }
+  .select { position: relative; }
+  select { appearance: none; padding-inline-end: 40px; cursor: pointer; }
+  .select::after {
+    content: ''; position: absolute; inset-inline-end: 16px; top: 50%;
+    inline-size: 9px; block-size: 9px; border: solid var(--ink); border-width: 0 2px 2px 0;
+    transform: translateY(-70%) rotate(45deg); pointer-events: none;
+  }
+  .submit { inline-size: 100%; }
+
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .direct { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const d = form.dataset;
+    const showErr = (el: HTMLInputElement | HTMLTextAreaElement, bad: boolean) => {
+      el.setAttribute('aria-invalid', String(bad));
+      const err = document.getElementById(`${el.id}-err`);
+      if (err) err.hidden = !bad;
+    };
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.elements.namedItem('name') as HTMLInputElement;
+      const method = form.elements.namedItem('method') as HTMLInputElement;
+      const service = form.elements.namedItem('service') as HTMLSelectElement;
+      const message = form.elements.namedItem('message') as HTMLTextAreaElement;
+      const badName = !name.value.trim();
+      const badMsg = !message.value.trim();
+      showErr(name, badName);
+      showErr(message, badMsg);
+      if (badName) return name.focus();
+      if (badMsg) return message.focus();
+
+      const lines = [
+        d.intro,
+        `${d.lName}: ${name.value.trim()}`,
+        method.value.trim() && `${d.lMethod}: ${method.value.trim()}`,
+        service.value && `${d.lService}: ${service.value}`,
+        `${d.lMessage}: ${message.value.trim()}`,
+      ].filter(Boolean);
+      const url = `https://wa.me/${d.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+</script>

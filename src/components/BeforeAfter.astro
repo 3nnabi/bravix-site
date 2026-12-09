@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import { getDict, type Lang } from '../lib/i18n';
+// استبدل الصورتين بصورتي منتج حقيقيتين بنفس المقاس (1200×900)
+import before from '../assets/portfolio/ba-before.jpg';
+import after from '../assets/portfolio/ba-after.jpg';
+interface Props { lang: Lang }
+const t = getDict(Astro.props.lang);
+---
+<div class="ba reveal" id="before-after">
+  <div class="ba-copy">
+    <h3>{t.work.baTitle}</h3>
+    <p>{t.work.baLead}</p>
+    {t.work.baPlaceholder && <p class="placeholder">{t.work.baPlaceholder}</p>}
+  </div>
+  <div class="ba-frame" data-ba style="--pos:50%">
+    <Image src={after} alt={t.work.baAfter} widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 640px" format="webp" class="ba-img" loading="lazy" />
+    <div class="ba-before">
+      <Image src={before} alt={t.work.baBefore} widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 640px" format="webp" class="ba-img" loading="lazy" />
+    </div>
+    <span class="ba-tag ba-tag--before" aria-hidden="true">{t.work.baBefore}</span>
+    <span class="ba-tag ba-tag--after" aria-hidden="true">{t.work.baAfter}</span>
+    <div class="ba-handle" aria-hidden="true"><span></span></div>
+    <input type="range" min="0" max="100" value="50" aria-label={t.work.baRange} data-ba-range />
+  </div>
+</div>
+
+<style>
+  .ba {
+    margin-block-start: var(--s-8);
+    display: grid; grid-template-columns: 0.8fr 1.2fr; gap: var(--s-7); align-items: center;
+    background: var(--navy-700); border-radius: var(--r-card); padding: clamp(20px, 4vw, 48px);
+  }
+  .ba h3 { font-size: var(--fs-h3); margin-block-end: var(--s-2); }
+  .ba-copy p { color: var(--muted); }
+  .placeholder { margin-block-start: var(--s-4); font-size: var(--fs-small); color: var(--orange-500) !important; }
+  .ba-frame { position: relative; overflow: hidden; border-radius: var(--r-img); aspect-ratio: 4 / 3; user-select: none; }
+  .ba-frame :global(.ba-img) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  /* "قبل" تظهر على جهة بداية القراءة */
+  .ba-before { position: absolute; inset: 0; clip-path: inset(0 0 0 calc(100% - var(--pos))); }
+  :global([dir='ltr']) .ba-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .ba-handle {
+    position: absolute; top: 0; bottom: 0; inset-inline-start: var(--pos); inline-size: 3px;
+    margin-inline-start: -1.5px; background: var(--white); pointer-events: none;
+  }
+  .ba-handle span {
+    position: absolute; top: 50%; left: 50%; translate: -50% -50%;
+    inline-size: 44px; block-size: 44px; border-radius: 50%;
+    background: var(--orange-500); border: 3px solid var(--white); box-shadow: var(--shadow);
+  }
+  .ba-tag {
+    position: absolute; top: 12px; padding: 4px 12px; border-radius: var(--r-badge);
+    background: rgb(30 34 48 / 0.8); font-size: 0.85rem; font-weight: 700;
+  }
+  .ba-tag--before { inset-inline-start: 12px; }
+  .ba-tag--after { inset-inline-end: 12px; }
+  .ba-frame input {
+    position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0;
+    opacity: 0; cursor: ew-resize;
+  }
+  .ba-frame:has(input:focus-visible) { outline: 3px solid var(--orange-500); outline-offset: 3px; }
+  @media (max-width: 860px) { .ba { grid-template-columns: 1fr; gap: var(--s-5); } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ba]').forEach((frame) => {
+    const input = frame.querySelector<HTMLInputElement>('[data-ba-range]')!;
+    // القيمة = نسبة صورة «قبل» من جهة بداية القراءة (اليمين في العربية)
+    const update = () => frame.style.setProperty('--pos', `${input.value}%`);
+    input.addEventListener('input', update);
+    update();
+  });
+</script>

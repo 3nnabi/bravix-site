@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import { getDict, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const t = getDict(Astro.props.lang);
+---
+<section id="tips" class="section section--light" aria-labelledby="tips-title">
+  <div class="container">
+    <header class="section-head section-head--center reveal">
+      <p class="eyebrow">{t.tips.eyebrow}</p>
+      <h2 id="tips-title" class="h2">{t.tips.title} <span class="accent">{t.tips.titleAccent}</span></h2>
+    </header>
+    <ol role="list" class="chain">
+      {t.tips.items.map((tip, i) => (
+        <li class:list={['tip', 'reveal', { 'tip--last': i === t.tips.items.length - 1 }]} style={`transition-delay:${i * 70}ms`}>
+          <span class="circle"><Icon name={tip.icon} size={30} /></span>
+          <h3>{tip.title}</h3>
+          <p>{tip.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .chain { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-4); position: relative; }
+  .chain::before {
+    content: ''; position: absolute; inset-inline: 10%; top: 48px; block-size: 3px; border-radius: 3px;
+    background: var(--orange-500);
+  }
+  .tip { position: relative; text-align: center; }
+  .circle {
+    display: grid; place-items: center; margin-inline: auto; margin-block-end: var(--s-4);
+    inline-size: 96px; block-size: 96px; border-radius: 50%;
+    background: var(--ink); color: var(--white);
+    border: 5px solid var(--gray-50); box-shadow: 0 0 0 3px var(--orange-500);
+    position: relative; z-index: 1;
+  }
+  .tip--last .circle { background: var(--orange-500); color: var(--navy-900); }
+  h3 { font-size: 1.15rem; color: var(--ink); margin-block-end: 6px; }
+  p { color: var(--muted-ink); font-size: 0.96rem; line-height: 1.7; }
+  @media (max-width: 960px) {
+    .chain { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; gap: var(--s-5); }
+    .chain::before { inset-inline: auto; inset-inline-start: 39px; top: 40px; bottom: 40px; inline-size: 3px; block-size: auto; }
+    .tip { display: grid; grid-template-columns: 80px 1fr; column-gap: var(--s-4); text-align: start; align-items: center; }
+    .circle { inline-size: 80px; block-size: 80px; grid-row: span 2; margin: 0; }
+    h3 { align-self: end; margin: 0; }
+    p { align-self: start; }
+  }
+</style>

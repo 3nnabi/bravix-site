@@ -1,0 +1,68 @@
+---
+import Icon from './Icon.astro';
+import { getDict, waLink, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const t = getDict(Astro.props.lang);
+---
+<section id="packages" class="section section--deep" aria-labelledby="packages-title">
+  <div class="deco stripes pk-stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="container">
+    <header class="section-head section-head--center reveal">
+      <p class="eyebrow">{t.packages.eyebrow}</p>
+      <h2 id="packages-title" class="h2">{t.packages.title} <span class="accent">{t.packages.titleAccent}</span> {t.packages.titleAfter}</h2>
+      <p class="lead">{t.packages.lead}</p>
+    </header>
+
+    <ul role="list" class="grid">
+      {t.packages.items.map((p, i) => (
+        <li class="reveal" style={`transition-delay:${i * 80}ms`}>
+          <article class={`pk pk--${p.tone}`}>
+            <h3 class="badge"><span class="gem" aria-hidden="true"></span>{p.name}</h3>
+            <ul class="ticks">
+              {p.items.map((x) => <li>{x}</li>)}
+            </ul>
+            <a class="btn" href={waLink(`${t.packages.waPrefix} ${p.name}`)} target="_blank" rel="noopener">
+              <Icon name="whatsapp" />{t.packages.cta}<span class="sr-only">: {p.name}</span>
+            </a>
+          </article>
+        </li>
+      ))}
+    </ul>
+    <p class="pk-note reveal"><Icon name="sparkle" size={18} />{t.packages.note}</p>
+  </div>
+</section>
+
+<style>
+  .pk-stripes { inset-inline-start: 0; top: 64px; inline-size: 220px; opacity: 0.6; }
+  .pk-stripes span:nth-child(odd) { inline-size: 70%; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); align-items: stretch; }
+  .grid > li { display: flex; }
+  .pk {
+    inline-size: 100%; display: flex; flex-direction: column; gap: var(--s-5);
+    background: var(--navy-800); border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: var(--r-card); padding: var(--s-6) var(--s-5);
+    transition: transform 0.3s var(--ease), border-color 0.3s;
+  }
+  .pk:hover { transform: translateY(-4px); border-color: rgb(222 131 77 / 0.5); }
+  /* الشارة المعدنية كما في تصاميم الباقات */
+  .badge {
+    display: flex; align-items: center; gap: 12px; align-self: flex-start;
+    padding: 10px 22px 10px 16px; border-radius: var(--r-pill);
+    background: linear-gradient(180deg, #f1f2f5 0%, #c3c7d1 100%);
+    color: var(--ink); font-size: 1.25rem; box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.12);
+  }
+  .gem { inline-size: 22px; block-size: 22px; clip-path: polygon(25% 0, 75% 0, 100% 35%, 50% 100%, 0 35%); background: linear-gradient(135deg, #e9ecf2, #8d93a3); }
+  .pk--launch .gem { background: linear-gradient(135deg, #ffb27a, var(--orange-500)); clip-path: circle(50%); }
+  .pk--gold .gem { background: linear-gradient(135deg, #ffd27a, #e39a2b); }
+  .pk--launch { border-color: rgb(222 131 77 / 0.45); }
+  .ticks { color: #dfe3ee; gap: 10px; }
+  .pk .btn { margin-block-start: auto; }
+  .pk--silver .btn, .pk--gold .btn { --bg: transparent; --fg: var(--white); border-color: rgb(255 255 255 / 0.3); }
+  .pk--silver .btn:hover, .pk--gold .btn:hover { --bg: var(--orange-500); --fg: var(--navy-900); border-color: var(--orange-500); }
+  .pk-note {
+    display: flex; align-items: flex-start; gap: 10px; justify-content: center; text-align: center;
+    max-width: 720px; margin: var(--s-6) auto 0; color: var(--muted); font-size: var(--fs-small);
+  }
+  .pk-note :global(svg) { color: var(--orange-500); flex: none; margin-block-start: 4px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; } }
+</style>

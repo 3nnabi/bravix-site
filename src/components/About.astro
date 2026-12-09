@@ -1,0 +1,45 @@
+---
+import { getDict, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const t = getDict(Astro.props.lang);
+---
+<section id="about" class="section section--deep" aria-labelledby="about-title">
+  <div class="container layout">
+    <div class="art reveal" aria-hidden="true">
+      <!-- رسم خطي مبسط لشجرة دم الأخوين (سقطرى). استبدله بصورة حقيقية عند توفرها -->
+      <svg viewBox="0 0 320 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="160" cy="150" r="140" fill="rgb(222 131 77 / .08)" />
+        <path d="M30 132 C 60 58, 260 58, 290 132 C 250 120, 70 120, 30 132 Z" fill="#DE834D" />
+        <g stroke="#DE834D" stroke-width="7">
+          <path d="M160 270 V 180" />
+          <path d="M160 190 C 150 170, 120 160, 92 126" />
+          <path d="M160 190 C 170 170, 200 160, 228 126" />
+          <path d="M160 182 C 158 160, 150 145, 140 126" />
+          <path d="M160 182 C 162 160, 170 145, 180 126" />
+          <path d="M120 150 C 105 142, 70 140, 56 128" />
+          <path d="M200 150 C 215 142, 250 140, 264 128" />
+        </g>
+        <path d="M110 270 H 210" stroke="#B8BFD1" stroke-width="3" opacity=".5" />
+        <path d="M70 282 H 250" stroke="#B8BFD1" stroke-width="2" opacity=".3" />
+      </svg>
+    </div>
+    <div class="copy reveal">
+      <p class="eyebrow">{t.about.eyebrow}</p>
+      <h2 id="about-title" class="h2">{t.about.title}<br /><span class="accent">{t.about.titleAccent}</span></h2>
+      {t.about.text.map((p) => <p class="para">{p}</p>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .layout { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .art { max-width: 380px; inline-size: 100%; margin-inline: auto; }
+  .h2 { margin-block-end: var(--s-5); }
+  .h2 .accent { white-space: normal; }
+  .para { color: #d3d8e5; max-width: 60ch; }
+  .para + .para { margin-block-start: var(--s-4); }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .art { max-width: 240px; }
+  }
+</style>
