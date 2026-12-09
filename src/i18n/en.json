@@ -1,0 +1,273 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "meta": {
+    "title": "Bravix | Brand Identity, Digital Marketing, Video & Voice-over",
+    "description": "Bravix is a digital marketing studio: logo and brand identity design, social media and ads, video editing, sound engineering and voice-over, and proofreading. Original, human-made design for your business.",
+    "ogAlt": "Bravix digital marketing services logo"
+  },
+  "skip": "Skip to content",
+  "nav": {
+    "services": "Services",
+    "work": "Work",
+    "packages": "Packages",
+    "why": "Why Bravix",
+    "tips": "Tips",
+    "contact": "Contact",
+    "cta": "Request a service",
+    "switchLabel": "العربية",
+    "switchHref": "/",
+    "menu": "Menu",
+    "close": "Close menu",
+    "home": "Bravix — Home"
+  },
+  "hero": {
+    "eyebrow": "Bravix Digital Marketing Services",
+    "titleBefore": "Complete",
+    "titleAccent": "digital",
+    "titleAfter": "solutions for your business",
+    "lead": "Design, marketing, video, sound and tech consulting. Launch with confidence, with Bravix.",
+    "primary": "Request a service",
+    "secondary": "See our work",
+    "waMessage": "Hi Bravix, I'd like to ask about your services.",
+    "note": "Original, human-made design for every project"
+  },
+  "strip": {
+    "label": "Our services at a glance"
+  },
+  "services": {
+    "eyebrow": "Services",
+    "title": "Everything you need, in",
+    "titleAccent": "one place",
+    "lead": "One team takes your project from logo to ads, video and sound, with a consistent identity everywhere.",
+    "order": "Order now",
+    "waPrefix": "Hi Bravix, I'd like to order:",
+    "items": [
+      {
+        "id": "identity",
+        "icon": "pen",
+        "short": "Identity & design",
+        "title": "Brand identity & design",
+        "text": "A logo and full identity that make your business recognisable at first glance, with print and digital designs in the same spirit.",
+        "includes": ["Logo design and brand guide", "Business cards and folded brochures", "Social media designs", "CV design"]
+      },
+      {
+        "id": "marketing",
+        "icon": "megaphone",
+        "short": "Marketing & ads",
+        "title": "Digital marketing & ads",
+        "text": "Campaigns and ads with a unified identity, copy that speaks to your audience, and account management done for you.",
+        "includes": ["Social media account management", "Post copywriting and content", "Ads with a unified visual identity", "Content plans for seasons and occasions"]
+      },
+      {
+        "id": "video",
+        "icon": "video",
+        "short": "Video editing",
+        "title": "Video editing & production",
+        "text": "Short videos that explain your business and grab attention in the first seconds.",
+        "includes": ["Company intro video", "Short marketing reels", "Motion graphics", "Ad video editing"]
+      },
+      {
+        "id": "audio",
+        "icon": "mic",
+        "short": "Sound & voice-over",
+        "title": "Sound engineering & voice-over",
+        "text": "Bravix cares about your voice so it's heard at its best: clean recording and professional processing.",
+        "includes": ["Professional voice-over", "Recording and audio processing", "Noise reduction and enhancement", "Sound for ads and videos"]
+      },
+      {
+        "id": "product",
+        "icon": "package",
+        "short": "Product visuals",
+        "title": "Product visuals",
+        "text": "Are you showing your product right? We turn an ordinary product photo into a presentation that sells.",
+        "includes": ["Product photo enhancement", "Product ad designs", "Before/after presentation", "Store-ready product images"]
+      },
+      {
+        "id": "realestate",
+        "icon": "building",
+        "short": "Real estate marketing",
+        "title": "Real estate marketing",
+        "text": "Elevate how your property is presented with designs and videos that show its real value.",
+        "includes": ["Real estate ad designs", "Property showcase video", "Brochures and print", "Campaigns that reach buyers"]
+      },
+      {
+        "id": "proofreading",
+        "icon": "spell",
+        "short": "Proofreading",
+        "title": "Proofreading & academic editing",
+        "text": "Clean, correct Arabic for your website, ads and research, because a small mistake shakes trust.",
+        "includes": ["Marketing content proofreading", "Linguistic and academic editing", "Thesis formatting and printing", "Pre-publication review"]
+      },
+      {
+        "id": "tech",
+        "icon": "cpu",
+        "short": "Tech consulting",
+        "title": "Tech consulting",
+        "text": "Software and hardware solutions and advice that help you choose right from the start.",
+        "includes": ["Hardware buying advice", "Software solutions for businesses", "Setting up your digital tools", "Ongoing tech support"]
+      }
+    ]
+  },
+  "work": {
+    "eyebrow": "Our work",
+    "title": "Real",
+    "titleAccent": "designs",
+    "titleAfter": "from the Bravix studio",
+    "lead": "A selection of our work: the Bravix identity itself, plus posts and ads we designed by hand.",
+    "filtersLabel": "Filter work by type",
+    "filters": {
+      "all": "All",
+      "identity": "Identity",
+      "social": "Social",
+      "print": "Print",
+      "product": "Products",
+      "media": "Sound & video"
+    },
+    "open": "View full size",
+    "close": "Close",
+    "prev": "Previous",
+    "next": "Next",
+    "videoTitle": "Bravix showreel",
+    "baTitle": "Before & after",
+    "baLead": "Drag the line to compare an ordinary product photo with a professional presentation.",
+    "baBefore": "Before",
+    "baAfter": "After",
+    "baRange": "Before and after comparison",
+    "baPlaceholder": "[Add two real product photos: before and after]"
+  },
+  "packages": {
+    "eyebrow": "Packages",
+    "title": "Choose your",
+    "titleAccent": "package",
+    "titleAfter": "and let us make the difference",
+    "lead": "Monthly social media and content packages. Pricing depends on your needs — ask us on WhatsApp.",
+    "cta": "Ask for the price",
+    "waPrefix": "Hi Bravix, I'd like the price of the",
+    "note": "Subscribe to more than one service for a special discount. Refer a new client and you both get an extra discount.",
+    "items": [
+      {
+        "id": "silver",
+        "name": "Silver package",
+        "tone": "silver",
+        "items": ["4 professional social media designs", "5 engaging promotional posts", "Company presentation video", "Short marketing reel"]
+      },
+      {
+        "id": "launch",
+        "name": "Launch package",
+        "tone": "launch",
+        "items": ["8 professional social media designs", "10 engaging promotional posts", "Company presentation video", "3 short marketing reels", "Set up 3 social accounts and manage them for a month"]
+      },
+      {
+        "id": "gold",
+        "name": "Gold package",
+        "tone": "gold",
+        "items": ["13 professional social media designs", "17 engaging promotional posts", "1-minute professional intro video", "4 company presentations", "6 short marketing reels", "Management of 4 social accounts"]
+      }
+    ]
+  },
+  "why": {
+    "eyebrow": "Why Bravix",
+    "title": "AI is an assistant..",
+    "titleAccent": "creativity is human",
+    "lead": "Relying fully on AI to present your brand makes it look like a hundred others. At Bravix we use tools to work faster, and leave the idea and the decisions to the designer.",
+    "items": [
+      {
+        "icon": "fingerprint",
+        "title": "An identity with character",
+        "text": "A brand without personality gets lost among competitors. We design an identity that looks like your business, not a repeated template."
+      },
+      {
+        "icon": "layers",
+        "title": "Professional consistency",
+        "text": "A scattered identity looks unprofessional. We unify colours, type and style across every post and print."
+      },
+      {
+        "icon": "shield",
+        "title": "Safe intellectual property",
+        "text": "Machine-generated designs have unclear ownership and are easy to copy. Our designs are original, and the source files are yours."
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "How we work",
+    "title": "Four",
+    "titleAccent": "clear steps",
+    "items": [
+      { "icon": "ear", "title": "We listen", "text": "We understand your business, your audience and your goal." },
+      { "icon": "compass", "title": "We plan", "text": "We set the message, the style and the right channels." },
+      { "icon": "pen", "title": "We design & produce", "text": "We turn the idea into design, video and sound, and review it with you." },
+      { "icon": "rocket", "title": "We deliver & follow up", "text": "We hand over the final files and track results with you." }
+    ]
+  },
+  "tips": {
+    "eyebrow": "Bravix tips",
+    "title": "Tips for",
+    "titleAccent": "business owners",
+    "items": [
+      { "icon": "sparkle", "title": "Stand out with your design", "text": "Design is the first thing a customer sees, so make it say who you are." },
+      { "icon": "fingerprint", "title": "Build your digital identity", "text": "A consistent logo, colours and type everywhere your business appears." },
+      { "icon": "eye", "title": "Show your services properly", "text": "A good image and a clear description change the buying decision." },
+      { "icon": "target", "title": "Set a clear strategy", "text": "Know your audience, what to tell them, and when." },
+      { "icon": "rocket", "title": "Leave all this to Bravix", "text": "We handle all of it while you focus on your business." }
+    ]
+  },
+  "about": {
+    "eyebrow": "About us",
+    "title": "Yemenis wherever we go..",
+    "titleAccent": "with a homeland we never forget",
+    "text": [
+      "Bravix is a creative team with Yemeni roots, working from Egypt and serving business owners across the Arab world.",
+      "From Yemen we carry a craftsman's patience and the taste of Sana'a's old architecture, and we put both into every design we deliver: made by human hands, with care, never rushed at the expense of quality."
+    ],
+    "imageNote": "[Add a photo: dragon's blood tree or Old Sana'a]"
+  },
+  "cta": {
+    "title": "Make Bravix",
+    "titleAccent": "your first choice",
+    "lead": "Tell us about your project and we'll reply with a clear plan and a fitting offer.",
+    "button": "Message us on WhatsApp"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Start your",
+    "titleAccent": "project",
+    "titleAfter": "today",
+    "lead": "Fill in the form and WhatsApp will open with a ready message, or reach us directly.",
+    "name": "Name",
+    "namePh": "Your full name",
+    "method": "Preferred contact",
+    "methodPh": "WhatsApp number or email",
+    "service": "Service",
+    "servicePh": "Choose a service",
+    "serviceOther": "Other / package",
+    "message": "Your message",
+    "messagePh": "Briefly describe your project and what you need",
+    "submit": "Send via WhatsApp",
+    "required": "required",
+    "errorName": "Please enter your name.",
+    "errorMessage": "Please write a short message about your project.",
+    "waIntro": "Hi Bravix,",
+    "waName": "Name",
+    "waMethod": "Contact",
+    "waService": "Service",
+    "waMessage": "Message",
+    "direct": "Or reach us directly",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "instagram": "Instagram",
+    "facebook": "Facebook"
+  },
+  "footer": {
+    "tagline": "Complete digital solutions: design, marketing, video, sound and tech consulting.",
+    "quick": "Quick links",
+    "rights": "All rights reserved, Bravix",
+    "follow": "Follow us"
+  },
+  "fab": "Contact us on WhatsApp",
+  "notFound": {
+    "title": "Page not found",
+    "text": "This link looks wrong, or the page has moved.",
+    "back": "Back to home"
+  }
+}

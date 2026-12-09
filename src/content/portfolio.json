@@ -1,0 +1,22 @@
+[
+  { "file": "identity-mug", "cat": "identity", "ar": "هوية برافيكس على كوب", "en": "Bravix identity on a mug", "wide": true },
+  { "file": "social-launch", "cat": "social", "ar": "منشور إطلاق برافيكس", "en": "Bravix launch post" },
+  { "file": "identity-cap", "cat": "identity", "ar": "شعار برافيكس على قبعة", "en": "Bravix logo on a cap", "wide": true },
+  { "file": "social-content", "cat": "social", "ar": "منشور «خليها علينا» لإدارة المحتوى", "en": "Content management post" },
+  { "file": "product-pc-ad", "cat": "product", "ar": "إعلان منتج: جهاز كمبيوتر للألعاب", "en": "Product ad: gaming PC" },
+  { "file": "identity-guide-cover", "cat": "identity", "ar": "غلاف دليل هوية برافيكس", "en": "Bravix brand guide cover", "wide": true },
+  { "file": "social-designer", "cat": "social", "ar": "منشور «مع برافيكس صورة منتجك تتكلم»", "en": "Product presentation post" },
+  { "file": "print-letterhead", "cat": "print", "ar": "ورق رسمي بهوية برافيكس", "en": "Bravix letterhead", "wide": true },
+  { "file": "social-social-media", "cat": "social", "ar": "منشور «السوشيال ميديا ضرورية»", "en": "Social media post" },
+  { "file": "identity-box", "cat": "identity", "ar": "شعار برافيكس على علبة", "en": "Bravix logo on packaging", "wide": true },
+  { "file": "social-professional", "cat": "social", "ar": "منشور «الاحترافية في مظهر شركتك»", "en": "Professional image post" },
+  { "file": "print-tag", "cat": "print", "ar": "بطاقة تعليق بهوية برافيكس", "en": "Bravix hang tag", "wide": true },
+  { "file": "social-services", "cat": "social", "ar": "منشور قائمة خدمات برافيكس", "en": "Bravix services post" },
+  { "file": "identity-guide-colors", "cat": "identity", "ar": "ألوان هوية برافيكس من دليل البراند", "en": "Bravix brand colours", "wide": true },
+  { "file": "social-packages", "cat": "social", "ar": "منشور باقات برافيكس", "en": "Bravix packages post" },
+  { "file": "identity-emboss", "cat": "identity", "ar": "شعار برافيكس بارز على جدار", "en": "Embossed Bravix logo", "wide": true },
+  { "file": "social-identity-howto", "cat": "social", "ar": "منشور «كيف تستلم الهوية البصرية الصح»", "en": "Brand delivery post" },
+  { "file": "social-friday", "cat": "social", "ar": "تصميم تهنئة الجمعة", "en": "Friday greeting design" },
+  { "file": "identity-guide-elements", "cat": "identity", "ar": "عناصر الهوية: الحلزون والمسار والخطوط", "en": "Identity elements", "wide": true },
+  { "file": "social-hijri", "cat": "social", "ar": "تصميم تهنئة العام الهجري", "en": "Hijri new year greeting" }
+]
