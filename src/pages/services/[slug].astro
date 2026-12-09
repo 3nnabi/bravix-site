@@ -1,0 +1,9 @@
+---
+import View from '../../views/ServiceView.astro';
+import { getDict } from '../../lib/i18n';
+export function getStaticPaths() {
+  return getDict('ar').services.items.map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+const { service } = Astro.props;
+---
+<View lang="ar" service={service} />

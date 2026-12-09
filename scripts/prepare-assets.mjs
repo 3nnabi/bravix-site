@@ -80,39 +80,6 @@ console.log('✓ favicons');
   console.log('✓ og-image');
 }
 
-// ---------- 4) صور الأعمال ----------
-// [المصدر, الاسم الجديد, أقصى عرض]
-const works = [
-  ['هوية/New folder/25.png', 'identity-mug', 1800],
-  ['هوية/New folder/27.png', 'identity-box', 1800],
-  ['هوية/Mockup12.png', 'identity-cap', 1800],
-  ['هوية/Mockup.png', 'identity-emboss', 1800],
-  ['هوية/New folder/Cover.png', 'identity-guide-cover', 1800],
-  ['هوية/New folder/13.png', 'identity-guide-colors', 1800],
-  ['هوية/New folder/23.png', 'identity-guide-elements', 1800],
-  ['هوية/New folder/28.png', 'print-letterhead', 1800],
-  ['هوية/Mini Tag Mockup.png', 'print-tag', 1800],
-  ['ديزاينز/zord.jpg', 'product-pc-ad', 1080],
-  ['ديزاينز/الانطلاقة!!!!.jpg', 'social-launch', 1080],
-  ['ديزاينز/خليها علينا copy.jpg', 'social-content', 1080],
-  ['ديزاينز/مصمم copy.jpg', 'social-designer', 1080],
-  ['ديزاينز/222.png', 'social-social-media', 1080],
-  ['ديزاينز/Artboard 1.png', 'social-professional', 1080],
-  ['ديزاينز/خدماتنا.jpg', 'social-services', 1080],
-  ['ديزاينز/باقات1.jpg', 'social-packages', 1080],
-  ['ديزاينز/جمعة 1.jpg', 'social-friday', 1080],
-  ['ديزاينز/عام هجري copy.jpg', 'social-hijri', 1080],
-  ['هوية/1.png', 'social-identity-howto', 1080],
-];
-for (const [from, name, w] of works) {
-  const f = src(...from.split('/'));
-  if (!(await exists(f))) { console.warn('⚠ صورة غير موجودة:', f); continue; }
-  const dest = out('src', 'assets', 'portfolio', `${name}.jpg`);
-  await ensure(dest);
-  await sharp(f).flatten({ background: '#ffffff' }).resize({ width: w, withoutEnlargement: true }).jpeg({ quality: 86, mozjpeg: true }).toFile(dest);
-  console.log('✓ work', name);
-}
-
 // فيديو العرض
 {
   const v = src('عرض برافيكس1.mp4');
@@ -131,7 +98,8 @@ for (const [name, label, bg, fg] of [['before', 'قبل', '#cfd2da', '#545B70'],
     <text x="600" y="430" font-family="Arial" font-size="64" font-weight="700" fill="${fg}" text-anchor="middle">${name.toUpperCase()}</text>
     <text x="600" y="510" font-family="Arial" font-size="30" fill="${fg}" text-anchor="middle">placeholder — 1200 x 900</text>
   </svg>`;
-  const dest = out('src', 'assets', 'portfolio', `ba-${name}.jpg`);
+  const dest = out('src', 'assets', 'before-after', `ba-${name}.jpg`);
+  await ensure(dest);
   await sharp(Buffer.from(svg)).jpeg({ quality: 80 }).toFile(dest);
 }
 console.log('✓ before/after placeholders');

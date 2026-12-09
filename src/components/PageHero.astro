@@ -1,0 +1,52 @@
+---
+import { getDict, href, type Lang } from '../lib/i18n';
+interface Props {
+  lang: Lang;
+  eyebrow?: string;
+  title: string;
+  accent?: string;
+  lead?: string;
+  crumbs: { label: string; path?: string }[];
+}
+const { lang, eyebrow, title, accent, lead, crumbs } = Astro.props;
+const t = getDict(lang);
+---
+<section class="page-hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="container inner">
+    <nav aria-label={t.breadcrumb} class="crumbs p-in" style="--d:0ms">
+      <ol role="list">
+        <li><a href={href(lang, '/')}>{t.nav.home}</a></li>
+        {crumbs.map((c) => (
+          <li>{c.path ? <a href={href(lang, c.path)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+        ))}
+      </ol>
+    </nav>
+    {eyebrow && <p class="eyebrow p-in" style="--d:80ms">{eyebrow}</p>}
+    <h1 class="h1 p-in" style="--d:160ms">{title} {accent && <span class="accent">{accent}</span>}</h1>
+    {lead && <p class="lead p-in" style="--d:260ms">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    padding-block: calc(var(--header-h) + 90px) clamp(56px, 7vw, 96px);
+  }
+  .glow {
+    position: absolute; z-index: -1; inset-inline-end: -10%; top: -30%;
+    inline-size: 620px; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle, var(--glow), transparent 65%);
+    filter: blur(20px);
+    animation: pulse 8s ease-in-out infinite alternate;
+  }
+  @keyframes pulse { to { transform: translate(-40px, 30px) scale(1.1); } }
+  .inner > :global(*) { max-width: 900px; }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; font-size: var(--fs-small); color: var(--text-muted); margin-block-end: var(--s-5); }
+  .crumbs li + li::before { content: '/'; margin-inline-end: 6px; opacity: 0.5; }
+  .crumbs a { text-decoration: none; }
+  .crumbs a:hover { color: var(--text); }
+  .lead { max-width: 62ch; }
+</style>

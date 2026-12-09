@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import { getDict, href, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; exclude?: string; limit?: number }
+const { lang, exclude, limit } = Astro.props;
+const t = getDict(lang);
+let items = t.services.items.filter((s) => s.id !== exclude);
+if (limit) items = items.slice(0, limit);
+---
+<ul role="list" class="grid">
+  {items.map((s, i) => (
+    <li class="reveal" style={`--delay:${(i % 4) * 70}ms`}>
+      <a class="card svc" href={href(lang, `/services/${s.id}/`)}>
+        <span class="top">
+          <span class="icon-dot"><Icon name={s.icon} /></span>
+          <span class="go" aria-hidden="true"><Icon name={lang === 'ar' ? 'arrow' : 'arrowRight'} size={18} /></span>
+        </span>
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+        <span class="num" aria-hidden="true">{String(t.services.items.indexOf(s) + 1).padStart(2, '0')}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  .grid > li { display: flex; }
+  .svc {
+    display: flex; flex-direction: column; inline-size: 100%; overflow: hidden;
+    padding: var(--s-6) var(--s-5); text-decoration: none; min-height: 270px;
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-block-end: auto; padding-block-end: var(--s-6); }
+  .go {
+    display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 50%;
+    border: 1px solid var(--border-strong); color: var(--text-muted);
+    transition: background-color 0.4s var(--ease), color 0.3s, transform 0.5s var(--ease), border-color 0.3s;
+  }
+  .svc:hover .go { background: var(--accent); border-color: var(--accent); color: var(--on-accent); transform: rotate(45deg); }
+  :global(html[dir='ltr']) .svc:hover .go { transform: rotate(-45deg); }
+  h3 { font-size: var(--fs-h3); margin-block-end: 6px; }
+  p { color: var(--text-muted); font-size: 0.97rem; line-height: 1.7; }
+  .num {
+    position: absolute; inset-inline-end: 18px; bottom: -14px; z-index: -1;
+    font-family: var(--font-latin); font-size: 5.5rem; line-height: 1; font-weight: 700;
+    color: transparent; -webkit-text-stroke: 1px var(--border-strong);
+    transition: transform 0.6s var(--ease);
+  }
+  .svc:hover .num { transform: translateY(-8px); }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .svc { min-height: 0; } }
+</style>

@@ -1,15 +1,25 @@
 ---
 import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
 import { getDict, site, type Lang } from '../lib/i18n';
 
-interface Props { lang: Lang; title?: string; description?: string; noindex?: boolean }
-const { lang, title, description, noindex = false } = Astro.props;
+interface Props {
+  lang: Lang;
+  /** المسار بدون بادئة اللغة، مثل "/services/identity/" */
+  path?: string;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { lang, path = '/', title, description, noindex = false } = Astro.props;
 const t = getDict(lang);
-const pageTitle = title ?? t.meta.title;
+const pageTitle = title ? `${title} | ${lang === 'ar' ? 'برافيكس' : 'Bravix'}` : t.meta.title;
 const pageDesc = description ?? t.meta.description;
-const canonical = new URL(Astro.url.pathname, site.domain).href;
-const arUrl = new URL('/', site.domain).href;
-const enUrl = new URL('/en/', site.domain).href;
+const arUrl = new URL(path, site.domain).href;
+const enUrl = new URL(`/en${path}`, site.domain).href;
+const canonical = lang === 'ar' ? arUrl : enUrl;
 const ogImage = new URL('/og-image.png', site.domain).href;
 
 const jsonLd = {
@@ -21,23 +31,15 @@ const jsonLd = {
   url: site.domain,
   logo: `${site.domain}/icon-512.png`,
   image: ogImage,
-  description: pageDesc,
+  description: t.meta.description,
   email: site.email,
   telephone: site.phoneTel,
-  areaServed: { '@type': 'Place', name: lang === 'ar' ? 'العالم العربي' : 'Arab world' },
   knowsLanguage: ['ar', 'en'],
   sameAs: [site.instagram, site.facebook],
-  contactPoint: {
-    '@type': 'ContactPoint',
-    contactType: 'customer service',
-    telephone: site.phoneTel,
-    email: site.email,
-    availableLanguage: ['Arabic', 'English'],
-  },
 };
 ---
 <!doctype html>
-<html lang={t.lang} dir={t.dir} class="no-js">
+<html lang={t.lang} dir={t.dir} class="no-js" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,20 +50,31 @@ const jsonLd = {
     <link rel="alternate" hreflang="ar" href={arUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={arUrl} />
-    <meta name="theme-color" content="#2D3243" />
-    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#0f1118" />
+
+    <!-- يطبّق الوضع المحفوظ قبل الرسم لتجنب الوميض -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.remove('no-js');
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        d.dataset.theme = t;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.content = t === 'light' ? '#f6f6f8' : '#0f1118';
+      })();
+    </script>
 
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-
     <link rel="preload" href="/fonts/hacen-tunisia-bd.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/hacen-tunisia.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Bravix | برافيكس" />
     <meta property="og:locale" content={lang === 'ar' ? 'ar_AR' : 'en_US'} />
-    <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_AR'} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDesc} />
     <meta property="og:url" content={canonical} />
@@ -73,33 +86,50 @@ const jsonLd = {
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDesc} />
     <meta name="twitter:image" content={ogImage} />
-
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <script is:inline>document.documentElement.classList.remove('no-js');</script>
   </head>
   <body>
     <a class="skip-link" href="#main">{t.skip}</a>
-    <slot />
+    <Header lang={lang} path={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <WhatsAppFab lang={lang} />
+
     <script>
-      // ظهور الأقسام عند التمرير
-      const els = document.querySelectorAll<HTMLElement>('.reveal');
+      import Lenis from 'lenis';
+
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // تمرير ناعم
+      if (!reduce) {
+        const lenis = new Lenis({ autoRaf: true, anchors: { offset: -96 }, lerp: 0.09, wheelMultiplier: 0.95 });
+        (window as any).__lenis = lenis;
+      }
+
+      // ظهور العناصر عند التمرير
+      const els = document.querySelectorAll<HTMLElement>('.reveal');
       if (reduce || !('IntersectionObserver' in window)) {
         els.forEach((el) => el.classList.add('is-visible'));
       } else {
         const io = new IntersectionObserver(
-          (entries) => {
-            for (const e of entries) {
-              if (e.isIntersecting) {
-                e.target.classList.add('is-visible');
-                io.unobserve(e.target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+          (entries) => entries.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+          }),
+          { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
         );
         els.forEach((el) => io.observe(el));
       }
+
+      // توهج البطاقات يتبع الماوس
+      document.addEventListener('pointermove', (e) => {
+        const card = (e.target as HTMLElement).closest?.('.card') as HTMLElement | null;
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      }, { passive: true });
     </script>
   </body>
 </html>

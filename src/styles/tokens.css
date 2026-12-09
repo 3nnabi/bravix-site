@@ -3,66 +3,91 @@
   font-family: 'Hacen Tunisia';
   src: url('/fonts/hacen-tunisia.woff2') format('woff2');
   font-weight: 400;
-  font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Hacen Tunisia';
   src: url('/fonts/hacen-tunisia-bd.woff2') format('woff2');
   font-weight: 700;
-  font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Poppins';
   src: url('/fonts/poppins-bold.woff2') format('woff2');
   font-weight: 700;
-  font-style: normal;
   font-display: swap;
 }
 
 :root {
-  /* الألوان */
-  --navy-900: #1e2230;
-  --navy-800: #2d3243; /* الكحلي الرسمي */
-  --navy-700: #383e53;
-  --navy-600: #4a5169;
-  --ink: #022248; /* كحلي اللوجو */
-  --orange-500: #de834d; /* البرتقالي الرسمي */
-  --orange-400: #f47a1f;
-  --orange-700: #a9521f;
-  --gray-50: #f2f2f2; /* الرمادي الرسمي */
-  --gray-100: #e6e7ec;
-  --white: #ffffff;
-  --muted: #b8bfd1;
-  --muted-ink: #545b70;
+  /* ألوان الهوية الثابتة */
+  --navy: #2d3243;
+  --ink: #022248;
+  --orange: #de834d;
+  --orange-hot: #f47a1f;
+  --orange-deep: #a9521f;
   --wave: #7b6cf6;
 
   /* الخطوط */
   --font-ar: 'Hacen Tunisia', 'Segoe UI', Tahoma, system-ui, sans-serif;
   --font-latin: 'Poppins', 'Hacen Tunisia', system-ui, sans-serif;
-
-  --fs-display: clamp(2.6rem, 1.6rem + 4.4vw, 5rem);
-  --fs-h2: clamp(1.9rem, 1.4rem + 2.2vw, 3rem);
-  --fs-h3: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem);
-  --fs-body: clamp(1.05rem, 1rem + 0.2vw, 1.15rem);
+  --fs-display: clamp(3rem, 1.4rem + 7vw, 7.5rem);
+  --fs-h1: clamp(2.3rem, 1.5rem + 3.4vw, 4.2rem);
+  --fs-h2: clamp(1.9rem, 1.4rem + 2.2vw, 3.1rem);
+  --fs-h3: clamp(1.15rem, 1.05rem + 0.45vw, 1.45rem);
+  --fs-body: clamp(1.03rem, 1rem + 0.2vw, 1.13rem);
   --fs-small: 0.92rem;
 
-  /* المسافات */
+  /* المسافات والشكل */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
-  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
   --container: 1200px;
   --gutter: clamp(20px, 4vw, 32px);
-  --section: clamp(72px, 9vw, 120px);
-
-  /* الشكل */
-  --r-card: 16px;
-  --r-img: 14px;
-  --r-badge: 8px;
+  --section: clamp(80px, 10vw, 140px);
+  --r-sm: 10px;
+  --r-card: 22px;
   --r-pill: 999px;
-  --shadow: 0 10px 30px -12px rgb(2 34 72 / 0.35);
-  --shadow-lg: 0 24px 60px -24px rgb(2 34 72 / 0.55);
-
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --header-h: 72px;
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --header-h: 84px;
+}
+
+/* ===== الوضع الداكن (الافتراضي) ===== */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1118;
+  --bg-2: #151823;
+  --surface: #1b1f2c;
+  --surface-2: #232838;
+  --border: rgb(255 255 255 / 0.08);
+  --border-strong: rgb(255 255 255 / 0.16);
+  --text: #f4f5f8;
+  --text-muted: #a9b0c3;
+  --accent: var(--orange);
+  --accent-text: #ec9a68;
+  --on-accent: #1a1209;
+  --glass: rgb(21 24 35 / 0.62);
+  --shadow: 0 20px 50px -24px rgb(0 0 0 / 0.7);
+  --glow: rgb(222 131 77 / 0.35);
+  --grid-line: rgb(255 255 255 / 0.05);
+}
+
+/* ===== الوضع الفاتح ===== */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f6f8;
+  --bg-2: #eeeff3;
+  --surface: #ffffff;
+  --surface-2: #f2f2f2;
+  --border: rgb(2 34 72 / 0.09);
+  --border-strong: rgb(2 34 72 / 0.18);
+  --text: #141826;
+  --text-muted: #545b70;
+  --accent: var(--orange);
+  --accent-text: var(--orange-deep);
+  --on-accent: #1a1209;
+  --glass: rgb(255 255 255 / 0.7);
+  --shadow: 0 20px 50px -26px rgb(2 34 72 / 0.35);
+  --glow: rgb(222 131 77 / 0.28);
+  --grid-line: rgb(2 34 72 / 0.06);
 }

@@ -1,69 +1,89 @@
 ---
 import Icon from './Icon.astro';
-import { getDict, waLink, site, type Lang } from '../lib/i18n';
+import { getDict, href, waLink, site, type Lang } from '../lib/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = getDict(lang);
 const year = new Date().getFullYear();
-const links = [
-  ['#services', t.nav.services], ['#work', t.nav.work], ['#packages', t.nav.packages],
-  ['#why', t.nav.why], ['#tips', t.nav.tips], ['#contact', t.nav.contact],
+const pages = [
+  ['/', t.nav.home], ['/services/', t.nav.services], ['/packages/', t.nav.packages],
+  ['/about/', t.nav.about], ['/contact/', t.nav.contact],
 ];
 ---
 <footer class="footer">
-  <div class="bar">
-    <div class="container bar-inner">
-      <a href={waLink(t.hero.waMessage)} target="_blank" rel="noopener"><span class="icon-dot"><Icon name="whatsapp" size={20} /></span><span dir="ltr">{site.phoneDisplay}</span></a>
-      <a href={`mailto:${site.email}`}><span class="icon-dot"><Icon name="mail" size={20} /></span><span dir="ltr">{site.email}</span></a>
-      <span class="social">
-        <a href={site.instagram} target="_blank" rel="noopener" aria-label={t.contact.instagram}><span class="icon-dot"><Icon name="instagram" size={20} /></span></a>
-        <a href={site.facebook} target="_blank" rel="noopener" aria-label={t.contact.facebook}><span class="icon-dot"><Icon name="facebook" size={20} /></span></a>
-        <span dir="ltr" class="handle">{site.instagramHandle}</span>
-      </span>
+  <div class="container">
+    <div class="big reveal" aria-hidden="true">{lang === 'ar' ? 'برافيكس' : 'BRAVIX'}</div>
+    <div class="main">
+      <div class="brand">
+        <img class="logo logo--light" src="/logo-white.webp" alt="Bravix | برافيكس" width="241" height="240" loading="lazy" />
+        <img class="logo logo--dark" src="/logo.webp" alt="" width="241" height="240" loading="lazy" />
+        <p>{t.footer.tagline}</p>
+        <div class="social">
+          <a href={waLink(t.hero.waMessage)} target="_blank" rel="noopener" aria-label={t.contact.whatsapp}><Icon name="whatsapp" size={19} /></a>
+          <a href={site.instagram} target="_blank" rel="noopener" aria-label={t.contact.instagram}><Icon name="instagram" size={19} /></a>
+          <a href={site.facebook} target="_blank" rel="noopener" aria-label={t.contact.facebook}><Icon name="facebook" size={19} /></a>
+          <a href={`mailto:${site.email}`} aria-label={t.contact.email}><Icon name="mail" size={19} /></a>
+        </div>
+      </div>
+      <nav aria-label={t.footer.pages}>
+        <h2 class="f-title">{t.footer.pages}</h2>
+        <ul role="list" class="f-links">
+          {pages.map(([p, label]) => <li><a href={href(lang, p)}>{label}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-label={t.footer.services}>
+        <h2 class="f-title">{t.footer.services}</h2>
+        <ul role="list" class="f-links">
+          {t.services.items.map((s) => <li><a href={href(lang, `/services/${s.id}/`)}>{s.short}</a></li>)}
+        </ul>
+      </nav>
+      <div>
+        <h2 class="f-title">{t.nav.contact}</h2>
+        <ul role="list" class="f-links">
+          <li><a href={waLink(t.hero.waMessage)} target="_blank" rel="noopener" dir="ltr">{site.phoneDisplay}</a></li>
+          <li><a href={`mailto:${site.email}`} dir="ltr">{site.email}</a></li>
+          <li><a href={site.instagram} target="_blank" rel="noopener" dir="ltr">{site.instagramHandle}</a></li>
+        </ul>
+      </div>
     </div>
-  </div>
-  <div class="container main">
-    <div class="brand">
-      <img src="/logo-white.webp" alt="Bravix | برافيكس" width="241" height="240" loading="lazy" />
-      <p>{t.footer.tagline}</p>
+    <div class="copy">
+      <p>© <span data-year>{year}</span> {t.footer.rights}</p>
+      <p>{t.footer.roots}</p>
     </div>
-    <nav aria-label={t.footer.quick}>
-      <h2 class="f-title">{t.footer.quick}</h2>
-      <ul role="list" class="f-links">
-        {links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
-        <li><a href={t.nav.switchHref} lang={lang === 'ar' ? 'en' : 'ar'}>{t.nav.switchLabel}</a></li>
-      </ul>
-    </nav>
-  </div>
-  <div class="container copy">
-    <p>© <span>{year}</span> {t.footer.rights}</p>
   </div>
 </footer>
 <script>
-  // السنة تلقائياً حتى لو لم يُعَد بناء الموقع
-  const y = document.querySelector('.footer .copy span');
+  const y = document.querySelector('[data-year]');
   if (y) y.textContent = String(new Date().getFullYear());
 </script>
 
 <style>
-  .footer { background: var(--navy-900); color: var(--muted); padding-block-end: var(--s-6); }
-  .bar { background: var(--navy-800); border-block-end: 1px solid rgb(255 255 255 / 0.06); padding-block: var(--s-6) var(--s-5); }
-  .bar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4); }
-  .bar a { display: inline-flex; align-items: center; gap: 10px; color: var(--white); text-decoration: none; font-family: system-ui, sans-serif; font-weight: 600; min-height: 44px; }
-  .bar a:hover { color: var(--orange-500); }
-  .bar .icon-dot { inline-size: 40px; block-size: 40px; }
-  .social { display: inline-flex; align-items: center; gap: 8px; }
-  .handle { color: var(--white); font-family: system-ui, sans-serif; font-weight: 600; }
-  .main { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s-7); padding-block: var(--s-8) var(--s-6); }
-  .brand img { block-size: 96px; inline-size: auto; margin-block-end: var(--s-4); }
-  .brand p { max-width: 42ch; }
-  .f-title { font-size: 1rem; color: var(--white); margin-block-end: var(--s-3); }
-  .f-links { display: grid; grid-template-columns: 1fr 1fr; gap: 2px var(--s-5); }
-  .f-links a { display: inline-block; padding-block: 6px; text-decoration: none; }
-  .f-links a:hover { color: var(--orange-500); }
-  .copy { border-block-start: 1px solid rgb(255 255 255 / 0.08); padding-block-start: var(--s-5); font-size: var(--fs-small); }
-  @media (max-width: 760px) {
-    .main { grid-template-columns: 1fr; }
-    .bar-inner { flex-direction: column; align-items: flex-start; }
+  .footer { background: var(--bg-2); border-block-start: 1px solid var(--border); color: var(--text-muted); padding-block: var(--s-8) var(--s-6); overflow: hidden; }
+  .big {
+    font-family: var(--font-latin); font-weight: 700; line-height: 0.9; text-align: center;
+    font-size: clamp(4rem, 17vw, 15rem); letter-spacing: -0.03em;
+    background: linear-gradient(180deg, var(--border-strong), transparent 85%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-block-end: var(--s-7); user-select: none;
   }
+  :global(html[lang='ar']) .big { font-family: var(--font-ar); letter-spacing: 0; }
+  .main { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: var(--s-7); padding-block-end: var(--s-7); }
+  .brand { position: relative; }
+  .logo { block-size: 72px; inline-size: auto; margin-block-end: var(--s-4); }
+  :global(:root[data-theme='light']) .logo--light, :global(:root[data-theme='dark']) .logo--dark { display: none; }
+  .brand p { max-width: 36ch; font-size: 0.97rem; }
+  .social { display: flex; gap: 8px; margin-block-start: var(--s-5); }
+  .social a {
+    display: grid; place-items: center; inline-size: 42px; block-size: 42px; border-radius: 50%;
+    border: 1px solid var(--border-strong); color: var(--text);
+    transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease);
+  }
+  .social a:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); transform: translateY(-3px); }
+  .f-title { font-size: 1rem; color: var(--text); margin-block-end: var(--s-4); }
+  .f-links { display: grid; gap: 2px; }
+  .f-links a { display: inline-block; padding-block: 5px; text-decoration: none; transition: color 0.2s; }
+  .f-links a:hover { color: var(--accent-text); }
+  .copy { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); border-block-start: 1px solid var(--border); padding-block-start: var(--s-5); font-size: var(--fs-small); }
+  @media (max-width: 960px) { .main { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .main { grid-template-columns: 1fr; } }
 </style>

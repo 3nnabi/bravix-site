@@ -25,31 +25,27 @@ npm run preview
 
 | ماذا تريد أن تعدّل؟ | الملف |
 |---|---|
-| كل نصوص الصفحة العربية (الخدمات، الباقات، النصائح، من نحن…) | `src/i18n/ar.json` |
+| كل نصوص الموقع: الخدمات وتفاصيل كل خدمة (المزايا، ما تشمله، الأسئلة الشائعة)، الباقات، من نحن… | `src/i18n/ar.json` |
 | النسخة الإنجليزية | `src/i18n/en.json` |
 | الإيميل، رقم الواتساب، روابط إنستغرام وفيسبوك | `src/content/site.json` |
-| قائمة الأعمال وتصنيفها ووصف كل صورة | `src/content/portfolio.json` |
-| الألوان والخطوط والمسافات | `src/styles/tokens.css` |
+| ألوان الوضعين الداكن والفاتح والخطوط والمسافات | `src/styles/tokens.css` |
 
 > عدّل نفس العنصر في `ar.json` و`en.json` معاً حتى تبقى النسختان متطابقتين.
 
-### إضافة عمل جديد إلى «أعمالنا»
-1. ضع الصورة بصيغة JPG في `src/assets/portfolio/` باسم إنجليزي بدون مسافات، مثل `social-eid.jpg` (يُفضّل عرض 1080–1800px).
-2. أضف سطراً في `src/content/portfolio.json`:
-   ```json
-   { "file": "social-eid", "cat": "social", "ar": "تصميم تهنئة العيد", "en": "Eid greeting design" }
-   ```
-   التصنيفات المتاحة: `identity` هوية، `social` سوشيال، `print` طباعة، `product` منتجات.
-3. الموقع يولّد تلقائياً نسخ WebP بأحجام متعددة عند البناء.
+### الصفحات
+كل صفحة لها نسخة إنجليزية تحت `/en/`: الرئيسية `/`، الخدمات `/services/`، صفحة لكل خدمة `/services/<id>/` (تُولَّد تلقائياً من قائمة الخدمات في ملف اللغة)، الباقات `/packages/`، من نحن `/about/`، تواصل معنا `/contact/`. خريطة الموقع `sitemap.xml` تُولَّد تلقائياً.
 
-### صور «قبل وبعد»
-استبدل `src/assets/portfolio/ba-before.jpg` و`ba-after.jpg` بصورتي منتج حقيقيتين بنفس المقاس (1200×900)، ثم احذف سطر الملاحظة `baPlaceholder` من ملفي اللغة (أو اتركه فارغاً).
+### الوضع الداكن والفاتح
+الافتراضي حسب إعداد جهاز الزائر، ويُحفظ اختياره عند الضغط على زر الشمس/القمر.
 
-### فيديو العرض
+### صور «قبل وبعد» (في صفحة خدمة عرض المنتجات)
+استبدل `src/assets/before-after/ba-before.jpg` و`ba-after.jpg` بصورتي منتج حقيقيتين بنفس المقاس (1200×900)، ثم اجعل قيمة `beforeAfter.placeholder` فارغة في ملفي اللغة.
+
+### فيديو العرض (في صفحة من نحن)
 الملف في `public/media/bravix-reel.mp4`. لاستبداله ضع فيديو جديداً بنفس الاسم (يُفضّل أقل من 8MB).
 
 ### إعادة تجهيز الأصول من مجلد برافيكس
-السكربت `scripts/prepare-assets.mjs` يحوّل الخطوط إلى woff2، ويجهز اللوجو والفافيكون وصورة المشاركة وصور الأعمال من `G:\Bravix`:
+السكربت `scripts/prepare-assets.mjs` يحوّل الخطوط إلى woff2، ويجهز اللوجو والفافيكون وصورة المشاركة من `G:\Bravix`:
 ```powershell
 npm run assets
 ```
@@ -90,23 +86,22 @@ npm run assets
 - [ ] **رابط فيسبوك:** وضعت `facebook.com/bravix_official` بناءً على «نفس الاسم». تأكد منه في `src/content/site.json`.
 - [ ] **صور قبل/بعد حقيقية** لمنتج (الحذاء أو غيره).
 - [ ] **صورة لقسم «من نحن»:** حالياً رسم خطي مبسط لشجرة دم الأخوين. يمكن استبداله بصورة مرخصة.
-- [ ] **منشورات الإنستغرام الأخرى** (البروشور، الكرت، الشخصية اليمنية، العقار، الميكروفون) لم أجدها في `G:\Bravix`. أرسلها لإضافتها للأعمال. ملفات الكرت موجودة كـ PDF في `G:\Bravix\card` ويمكن تحويلها.
 - [ ] **آراء العملاء:** لا يوجد قسم آراء حالياً، لأننا لا نعرض آراء غير حقيقية. أضفه عند توفر آراء فعلية.
 - [ ] **رخصة خط هاسن تونس:** مستضاف من الخطوط المثبتة على جهازك. تأكد أن رخصته تسمح بالاستخدام على الويب، أو استبدله بـ Cairo أو Tajawal من Google Fonts.
 
 ## هيكل المشروع
 ```
-src/
-  components/  Header, Hero, ServiceStrip, Services, Portfolio, BeforeAfter, Packages,
-               WhyUs, Process, Tips, About, CTA, Contact, Footer, WhatsAppFab, Icon, HomePage
-  content/     site.json, portfolio.json
+  components/  Header, Hero, Marquee, PageHero, ServiceCards, BeforeAfter, Packages,
+               WhyUs, Process, Tips, About, CTA, Contact, Footer, WhatsAppFab, Icon
+  views/       قوالب الصفحات المشتركة بين اللغتين (HomeView, ServiceView, …)
+  content/     site.json
   i18n/        ar.json, en.json
-  layouts/     BaseLayout.astro  (SEO, hreflang, Open Graph, JSON-LD)
-  pages/       index.astro, en/index.astro, 404.astro
+  layouts/     BaseLayout.astro  (SEO، الثيم، التمرير الناعم، انتقالات الصفحات)
+  pages/       ملفات قصيرة لكل صفحة بالعربي و en/ ، و sitemap.xml.ts
   styles/      tokens.css, global.css
-  assets/      portfolio/ (صور الأعمال), brand/
+  assets/      before-after/, brand/
 public/
-  fonts/, media/, logo*.webp|png, favicon, og-image.png, robots.txt, sitemap.xml, _headers
+  fonts/, media/, logo*.webp|png, favicon, og-image.png, robots.txt, _headers
 scripts/
   prepare-assets.mjs
 ```

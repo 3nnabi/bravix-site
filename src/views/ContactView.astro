@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Contact from '../components/Contact.astro';
+import { getDict, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const c = t.contact;
+---
+<BaseLayout lang={lang} path="/contact/" title={t.nav.contact} description={c.lead}>
+  <PageHero lang={lang} eyebrow={c.eyebrow} title={c.title} accent={`${c.titleAccent} ${c.titleAfter}`} lead={c.lead} crumbs={[{ label: t.nav.contact }]} />
+  <Contact lang={lang} />
+</BaseLayout>

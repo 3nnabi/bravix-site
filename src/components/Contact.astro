@@ -12,14 +12,10 @@ const direct = [
   { icon: 'facebook', label: c.facebook, value: 'Bravix', href: site.facebook, ltr: true },
 ];
 ---
-<section id="contact" class="section" aria-labelledby="contact-title">
+<section id="contact" class="section contact-sec">
   <div class="container layout">
     <div class="intro reveal">
-      <p class="eyebrow">{c.eyebrow}</p>
-      <h2 id="contact-title" class="h2">{c.title} <span class="accent">{c.titleAccent}</span> {c.titleAfter}</h2>
-      <p class="lead">{c.lead}</p>
-
-      <h3 class="direct-title">{c.direct}</h3>
+      <h2 class="direct-title">{c.direct}</h2>
       <ul role="list" class="direct">
         {direct.map((d) => (
           <li>
@@ -33,6 +29,7 @@ const direct = [
           </li>
         ))}
       </ul>
+      <div class="hours card"><strong>{c.hoursTitle}</strong><span>{c.hoursText}</span></div>
     </div>
 
     <form class="form reveal" data-contact-form novalidate
@@ -70,38 +67,38 @@ const direct = [
 
 <style>
   .layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
-  .direct-title { font-size: 1.05rem; margin-block: var(--s-7) var(--s-4); color: var(--muted); font-weight: 400; }
+  .direct-title { font-size: 1.05rem; margin-block-end: var(--s-4); color: var(--text-muted); font-weight: 400; }
   .direct { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
   .direct a {
     display: flex; align-items: center; gap: var(--s-3); min-height: 64px;
     padding: 10px; border-radius: var(--r-card); text-decoration: none;
-    background: var(--navy-700); transition: background-color 0.2s, transform 0.25s var(--ease);
+    background: var(--surface); border: 1px solid var(--border); transition: background-color 0.2s, transform 0.25s var(--ease);
   }
-  .direct a:hover { background: var(--navy-600); transform: translateY(-2px); }
+  .direct a:hover { border-color: var(--border-strong); transform: translateY(-2px); }
   .direct .icon-dot { inline-size: 44px; block-size: 44px; }
   .d-text { display: grid; min-inline-size: 0; line-height: 1.4; }
-  .d-label { font-size: 0.82rem; color: var(--muted); }
+  .d-label { font-size: 0.82rem; color: var(--text-muted); }
   .d-value { font-size: 0.92rem; overflow-wrap: anywhere; font-family: system-ui, sans-serif; text-align: start; }
   :global([dir='rtl']) .d-value { text-align: end; }
 
   .form {
-    background: var(--gray-50); color: var(--ink);
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
     border-radius: calc(var(--r-card) * 1.25); padding: clamp(20px, 4vw, 40px);
     display: grid; gap: var(--s-5);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow);
   }
   .field { display: grid; gap: 6px; }
   label { font-weight: 700; font-size: 0.98rem; }
-  .req { color: var(--orange-700); }
+  .req { color: var(--accent-text); }
   input, select, textarea {
     inline-size: 100%; min-height: 50px; padding: 12px 14px;
-    border: 1.5px solid #cdd1db; border-radius: 12px; background: var(--white); color: var(--ink);
+    border: 1.5px solid var(--border-strong); border-radius: 12px; background: var(--bg); color: var(--text);
     transition: border-color 0.2s, box-shadow 0.2s;
   }
   textarea { resize: vertical; min-height: 130px; line-height: 1.7; }
-  input::placeholder, textarea::placeholder { color: #7a8094; }
+  input::placeholder, textarea::placeholder { color: var(--text-muted); }
   input:focus-visible, select:focus-visible, textarea:focus-visible {
-    outline: none; border-color: var(--orange-700); box-shadow: 0 0 0 4px rgb(222 131 77 / 0.25);
+    outline: none; border-color: var(--accent-text); box-shadow: 0 0 0 4px rgb(222 131 77 / 0.25);
   }
   [aria-invalid='true'] { border-color: #b42318; }
   .err { color: #b42318; font-size: 0.88rem; }
@@ -109,10 +106,14 @@ const direct = [
   select { appearance: none; padding-inline-end: 40px; cursor: pointer; }
   .select::after {
     content: ''; position: absolute; inset-inline-end: 16px; top: 50%;
-    inline-size: 9px; block-size: 9px; border: solid var(--ink); border-width: 0 2px 2px 0;
+    inline-size: 9px; block-size: 9px; border: solid var(--text); border-width: 0 2px 2px 0;
     transform: translateY(-70%) rotate(45deg); pointer-events: none;
   }
   .submit { inline-size: 100%; }
+  .contact-sec { padding-block-start: 0; }
+  .hours { display: grid; gap: 4px; margin-block-start: var(--s-5); padding: var(--s-5); }
+  .hours span { color: var(--text-muted); font-size: 0.95rem; }
+  [aria-invalid='true'] + .err, .err { color: #e5484d; }
 
   @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
   @media (max-width: 420px) { .direct { grid-template-columns: 1fr; } }

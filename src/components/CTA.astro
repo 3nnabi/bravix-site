@@ -1,50 +1,50 @@
 ---
 import Icon from './Icon.astro';
 import { getDict, waLink, type Lang } from '../lib/i18n';
-interface Props { lang: Lang }
-const t = getDict(Astro.props.lang);
+interface Props { lang: Lang; title?: string; lead?: string; message?: string }
+const { lang, title, lead, message } = Astro.props;
+const t = getDict(lang);
 ---
 <section class="cta-wrap" aria-labelledby="cta-title">
   <div class="container">
     <div class="cta reveal">
+      <svg class="rings" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+        {[190, 160, 130, 100, 70, 40].map((r) => <circle cx="200" cy="200" r={r} stroke="currentColor" stroke-width="1.5" />)}
+      </svg>
       <div class="one" aria-hidden="true">1</div>
-      <div class="deco stripes cta-stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
       <div class="copy">
-        <h2 id="cta-title" class="h2">{t.cta.title} <span class="accent">{t.cta.titleAccent}</span></h2>
-        <p>{t.cta.lead}</p>
-        <a class="btn btn--navy" href={waLink(t.hero.waMessage)} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.cta.button}</a>
+        <h2 id="cta-title" class="h2">{title ?? <>{t.cta.title} <span class="mark">{t.cta.titleAccent}</span></>}</h2>
+        <p>{lead ?? t.cta.lead}</p>
+        <a class="btn btn--dark" href={waLink(message ?? t.hero.waMessage)} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.cta.button}</a>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .cta-wrap { padding-block: var(--section) 0; background: linear-gradient(var(--navy-900) 50%, var(--navy-800) 50%); }
+  .cta-wrap { padding-block: var(--section); }
   .cta {
     position: relative; overflow: hidden; isolation: isolate;
-    background: var(--orange-500); color: var(--navy-900);
-    border-radius: calc(var(--r-card) * 1.5);
-    padding: clamp(32px, 6vw, 72px);
+    background: radial-gradient(120% 140% at 85% 10%, #ffb07a 0%, var(--orange) 40%, #b85a24 100%);
+    color: #1a1209; border-radius: 32px;
+    padding: clamp(36px, 6vw, 80px);
     display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 4vw, 56px); align-items: center;
   }
-  /* رقم 1 ثلاثي الأبعاد بالـ CSS */
+  .rings { position: absolute; z-index: -1; inset-inline-end: -120px; top: -120px; inline-size: 460px; color: rgb(255 255 255 / 0.25); animation: spin 80s linear infinite; }
+  @keyframes spin { to { rotate: 360deg; } }
   .one {
     font-family: var(--font-latin); font-weight: 700; line-height: 0.8;
-    font-size: clamp(8rem, 18vw, 15rem); color: var(--white);
-    text-shadow:
-      1px 1px 0 #e9e9ee, 2px 2px 0 #dcdde3, 3px 3px 0 #cfd1d9, 4px 4px 0 #c3c5ce,
-      5px 5px 0 #b7b9c3, 6px 6px 0 #abaeb9, 7px 7px 0 #a0a3ae, 8px 8px 0 #9598a4,
-      14px 22px 30px rgb(2 34 72 / 0.35);
-    transform: rotate(-6deg);
-    padding-inline: 0.15em;
+    font-size: clamp(8rem, 18vw, 15rem); color: #fff;
+    text-shadow: 1px 1px 0 #ececf0, 2px 2px 0 #dcdde3, 3px 3px 0 #cfd1d9, 4px 4px 0 #c3c5ce, 5px 5px 0 #b7b9c3, 6px 6px 0 #abaeb9, 7px 7px 0 #a0a3ae, 8px 8px 0 #9598a4, 14px 22px 30px rgb(2 34 72 / 0.35);
+    transform: rotate(6deg); padding-inline: 0.15em;
+    animation: bob 6s ease-in-out infinite;
   }
-  :global([dir='rtl']) .one { transform: rotate(6deg); }
-  .cta-stripes { inset-inline-end: 0; top: 24px; inline-size: 180px; z-index: -1; opacity: 0.35; }
-  .cta-stripes span { background: var(--navy-900); }
-  .h2 { color: var(--navy-900); }
-  .cta .accent { color: var(--navy-900); }
-  .cta .accent::after { background: var(--white); height: 0.16em; }
-  .copy p { margin-block: var(--s-3) var(--s-6); font-size: 1.1rem; max-width: 46ch; color: #2a1a10; }
+  :global(html[dir='ltr']) .one { transform: rotate(-6deg); }
+  @keyframes bob { 50% { translate: 0 -10px; } }
+  .h2 { color: #1a1209; }
+  .mark { color: #fff; text-shadow: 0 2px 0 rgb(0 0 0 / 0.08); }
+  .copy p { margin-block: var(--s-3) var(--s-6); font-size: 1.12rem; max-width: 46ch; color: #2a1a10; }
+  .btn--dark { --bg-btn: #141826; --fg-btn: #fff; }
   @media (max-width: 640px) {
     .cta { grid-template-columns: 1fr; text-align: center; }
     .one { margin-inline: auto; font-size: 7rem; }

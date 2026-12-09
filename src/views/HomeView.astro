@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import WhyUs from '../components/WhyUs.astro';
+import Process from '../components/Process.astro';
+import Tips from '../components/Tips.astro';
+import Packages from '../components/Packages.astro';
+import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
+import { getDict, href, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+<BaseLayout lang={lang} path="/">
+  <Hero lang={lang} />
+  <Marquee lang={lang} />
+
+  <section class="section" aria-labelledby="home-services">
+    <div class="container">
+      <header class="head reveal">
+        <div>
+          <p class="eyebrow">{t.home.servicesEyebrow}</p>
+          <h2 id="home-services" class="h2">{t.home.servicesTitle} <span class="accent">{t.home.servicesAccent}</span></h2>
+          <p class="lead">{t.home.servicesLead}</p>
+        </div>
+        <a class="btn btn--ghost" href={href(lang, '/services/')}>{t.home.viewAll}<Icon name={lang === 'ar' ? 'arrow' : 'arrowRight'} class="arrow" /></a>
+      </header>
+      <ServiceCards lang={lang} />
+    </div>
+  </section>
+
+  <WhyUs lang={lang} />
+  <Process lang={lang} plain />
+
+  <section class="section section--alt" aria-labelledby="home-packages">
+    <div class="container">
+      <header class="section-head section-head--center reveal">
+        <p class="eyebrow">{t.packages.eyebrow}</p>
+        <h2 id="home-packages" class="h2">{t.home.packagesTitle} <span class="accent">{t.home.packagesAccent}</span></h2>
+        <p class="lead">{t.home.packagesLead}</p>
+      </header>
+      <Packages lang={lang} compact />
+    </div>
+  </section>
+
+  <Tips lang={lang} />
+  <CTA lang={lang} />
+</BaseLayout>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-5); margin-block-end: var(--s-7); }
+  .head > div { max-width: 700px; }
+</style>

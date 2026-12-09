@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import Process from '../components/Process.astro';
+import CTA from '../components/CTA.astro';
+import { getDict, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+<BaseLayout lang={lang} path="/services/" title={t.nav.services} description={t.services.lead}>
+  <PageHero lang={lang} eyebrow={t.services.eyebrow} title={t.services.title} accent={t.services.titleAccent} lead={t.services.lead} crumbs={[{ label: t.nav.services }]} />
+  <section class="section list">
+    <div class="container"><ServiceCards lang={lang} /></div>
+  </section>
+  <Process lang={lang} />
+  <CTA lang={lang} />
+</BaseLayout>
+
+<style>
+  .list { padding-block-start: 0; }
+</style>

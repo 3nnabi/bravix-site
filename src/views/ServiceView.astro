@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Process from '../components/Process.astro';
+import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
+import { getDict, waLink, site, type Lang, type Service } from '../lib/i18n';
+interface Props { lang: Lang; service: Service }
+const { lang, service: s } = Astro.props;
+const t = getDict(lang);
+const order = waLink(`${t.services.waPrefix} ${s.title}`);
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.title,
+  description: s.intro,
+  provider: { '@id': `${site.domain}/#org` },
+  areaServed: lang === 'ar' ? 'العالم العربي' : 'Arab world',
+};
+---
+<BaseLayout lang={lang} path={`/services/${s.id}/`} title={s.title} description={s.text}>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <PageHero lang={lang} eyebrow={s.tagline} title={s.title} lead={s.intro} crumbs={[{ label: t.nav.services, path: '/services/' }, { label: s.short }]}>
+    <div class="hero-ctas p-in" style="--d:360ms">
+      <a class="btn" href={order} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.services.order}</a>
+    </div>
+    <span class="big-icon" aria-hidden="true"><Icon name={s.icon} size={160} /></span>
+  </PageHero>
+
+  <section class="section section--alt" aria-labelledby="benefits">
+    <div class="container">
+      <header class="section-head reveal">
+        <h2 id="benefits" class="h2">{t.services.benefitsTitle} <span class="accent">{s.short}</span>{lang === 'ar' ? '؟' : '?'}</h2>
+      </header>
+      <ol role="list" class="benefits">
+        {s.benefits.map((b, i) => (
+          <li class="card benefit reveal" style={`--delay:${i * 100}ms`}>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{b.title}</h3>
+            <p>{b.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="includes">
+    <div class="container inc">
+      <header class="reveal">
+        <h2 id="includes" class="h2">{t.services.includesTitle}</h2>
+        <p class="lead">{s.text}</p>
+        <a class="btn btn--ghost order" href={order} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.services.order}</a>
+      </header>
+      <ul role="list" class="inc-list">
+        {s.includes.map((x, i) => (
+          <li class="reveal" style={`--delay:${i * 60}ms`}><span class="chk"><Icon name="check" size={16} /></span>{x}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {s.id === 'product' && (
+    <section class="section section--alt" aria-label={t.beforeAfter.title}>
+      <div class="container"><BeforeAfter lang={lang} /></div>
+    </section>
+  )}
+
+  <Process lang={lang} title={t.services.processTitle} plain={s.id === 'product'} />
+
+  <section class="section" aria-labelledby="faq">
+    <div class="container faq-wrap">
+      <h2 id="faq" class="h2 reveal">{t.services.faqTitle}</h2>
+      <div class="faq">
+        {s.faq.map((f, i) => (
+          <details class="reveal" style={`--delay:${i * 80}ms`} name="faq">
+            <summary>{f.q}<span class="pm" aria-hidden="true"><Icon name="plus" size={18} /></span></summary>
+            <div class="ans"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA lang={lang} title={t.services.ctaTitle} lead={t.services.ctaText} message={`${t.services.waPrefix} ${s.title}`} />
+
+  <section class="section section--alt" aria-labelledby="other">
+    <div class="container">
+      <header class="section-head reveal"><h2 id="other" class="h2">{t.services.otherTitle}</h2></header>
+      <ServiceCards lang={lang} exclude={s.id} limit={4} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-ctas { margin-block-start: var(--s-6); }
+  .big-icon {
+    position: absolute; inset-inline-end: max(var(--gutter), calc((100vw - var(--container)) / 2)); top: 50%;
+    translate: 0 -30%; color: var(--accent); opacity: 0.14; max-width: none !important;
+    animation: float 7s ease-in-out infinite;
+  }
+  .big-icon :global(svg) { stroke-width: 1; }
+  @keyframes float { 50% { transform: translateY(-12px) rotate(-3deg); } }
+  @media (max-width: 860px) { .big-icon { display: none; } }
+
+  .benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+  .benefit { padding: var(--s-6) var(--s-5); }
+  .n {
+    display: block; margin-block-end: var(--s-5);
+    font-family: var(--font-latin); font-weight: 700; font-size: 2.8rem; line-height: 1;
+    background: linear-gradient(135deg, var(--orange-hot), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .benefit h3 { font-size: var(--fs-h3); margin-block-end: 6px; }
+  .benefit p { color: var(--text-muted); line-height: 1.75; }
+
+  .inc { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .order { margin-block-start: var(--s-6); }
+  .inc-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+  .inc-list li {
+    display: flex; gap: 12px; align-items: center; padding: 16px 18px;
+    border-radius: 16px; background: var(--surface); border: 1px solid var(--border);
+    font-weight: 700; line-height: 1.5;
+  }
+  .chk { display: grid; place-items: center; flex: none; inline-size: 28px; block-size: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+
+  .faq-wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .faq { display: grid; gap: var(--s-3); }
+  details { border-radius: 18px; background: var(--surface); border: 1px solid var(--border); transition: border-color 0.3s; }
+  details[open] { border-color: var(--border-strong); }
+  summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s-4);
+    padding: 18px 22px; font-weight: 700; font-size: 1.05rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .pm { display: grid; place-items: center; flex: none; inline-size: 34px; block-size: 34px; border-radius: 50%; border: 1px solid var(--border-strong); transition: transform 0.4s var(--ease), background-color 0.3s; }
+  details[open] .pm { transform: rotate(45deg); background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .ans { padding: 0 22px 20px; color: var(--text-muted); }
+  details::details-content { block-size: 0; overflow: clip; transition: block-size 0.45s var(--ease), content-visibility 0.45s allow-discrete; }
+  details[open]::details-content { block-size: auto; }
+
+  @media (max-width: 960px) {
+    .benefits { grid-template-columns: 1fr; }
+    .inc, .faq-wrap { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) { .inc-list { grid-template-columns: 1fr; } }
+</style>

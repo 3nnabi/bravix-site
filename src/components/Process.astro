@@ -1,22 +1,21 @@
 ---
 import Icon from './Icon.astro';
 import { getDict, type Lang } from '../lib/i18n';
-interface Props { lang: Lang }
-const t = getDict(Astro.props.lang);
+interface Props { lang: Lang; title?: string; plain?: boolean }
+const { lang, title, plain = false } = Astro.props;
+const t = getDict(lang);
 ---
-<section id="process" class="section" aria-labelledby="process-title">
+<section class:list={['section', { 'section--alt': !plain }]} aria-labelledby="process-title">
   <div class="container">
     <header class="section-head section-head--center reveal">
       <p class="eyebrow">{t.process.eyebrow}</p>
-      <h2 id="process-title" class="h2">{t.process.title} <span class="accent">{t.process.titleAccent}</span></h2>
+      <h2 id="process-title" class="h2">{title ?? <>{t.process.title} <span class="accent">{t.process.titleAccent}</span></>}</h2>
     </header>
     <ol role="list" class="steps">
       {t.process.items.map((s, i) => (
-        <li class="step reveal" style={`transition-delay:${i * 90}ms`}>
-          <div class="step-head">
-            <span class="n" aria-hidden="true">{i + 1}</span>
-            <span class="icon-dot"><Icon name={s.icon} /></span>
-          </div>
+        <li class="card step reveal" style={`--delay:${i * 100}ms`}>
+          <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span class="icon-dot"><Icon name={s.icon} /></span>
           <h3>{s.title}</h3>
           <p>{s.text}</p>
         </li>
@@ -26,30 +25,16 @@ const t = getDict(Astro.props.lang);
 </section>
 
 <style>
-  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); position: relative; }
-  .steps::before {
-    content: ''; position: absolute; inset-inline: 12%; top: 26px; block-size: 2px;
-    background: repeating-linear-gradient(90deg, var(--orange-500) 0 10px, transparent 10px 18px);
-    opacity: 0.6;
-  }
-  .step { position: relative; text-align: center; padding-inline: var(--s-2); }
-  .step-head { position: relative; display: grid; place-items: center; margin-block-end: var(--s-5); }
-  .icon-dot { box-shadow: 0 0 0 8px var(--navy-800); }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); counter-reset: s; }
+  .step { padding: var(--s-6) var(--s-5); overflow: hidden; }
   .n {
-    position: absolute; top: -10px; inset-inline-end: calc(50% - 44px);
-    inline-size: 26px; block-size: 26px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--white); color: var(--ink); font-family: var(--font-latin); font-size: 0.8rem; z-index: 1;
+    position: absolute; inset-inline-end: 18px; top: 14px;
+    font-family: var(--font-latin); font-weight: 700; font-size: 2.4rem; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1px var(--border-strong);
   }
+  .icon-dot { margin-block-end: var(--s-5); }
   h3 { font-size: var(--fs-h3); margin-block-end: 6px; }
-  p { color: var(--muted); font-size: 1rem; line-height: 1.75; }
-  @media (max-width: 860px) {
-    .steps { grid-template-columns: 1fr 1fr; row-gap: var(--s-7); }
-    .steps::before { display: none; }
-  }
-  @media (max-width: 480px) {
-    .steps { grid-template-columns: 1fr; }
-    .step { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s-4); text-align: start; }
-    .step-head { grid-row: span 2; margin: 0; align-self: start; }
-    .n { inset-inline-end: -6px; top: -6px; }
-  }
+  p { color: var(--text-muted); font-size: 0.98rem; line-height: 1.75; }
+  @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
 </style>
